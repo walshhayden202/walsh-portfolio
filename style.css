@@ -1,7 +1,164 @@
-html, body {
-  margin: 0;
-  padding: 0;
+/* Shared stylesheet for About Me (index.html) and My Work (work.html) */
+
+:root {
+  --ink: #1E1919;
+  --paper: #F7F5F2;
+  --white: #FFFFFF;
+  --blue: #0061FF;
+  --blue-soft: #B4D0FF;
+  --yellow: #FFD24A;
+  --pink: #FFB4C8;
+  --lavender: #C8AFF0;
+  --line: #CFCBC7;
+  --muted: #5E5A57;
 }
-canvas {
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+/* Header and navigation */
+.site-header {
+  background-color: var(--blue);
+  color: var(--white);
+  padding: 18px 24px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.site-header .site-title {
+  font-weight: 800;
+  margin-right: auto;
+  letter-spacing: 0.02em;
+}
+.site-header a {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  padding-bottom: 2px;
+}
+.site-header a:hover,
+.site-header a[aria-current="page"] {
+  border-bottom-color: var(--yellow);
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 22px 64px;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+h3 {
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+}
+p {
+  margin: 8px 0 12px;
+}
+a {
+  color: var(--blue);
+}
+
+/* My Work page */
+.my-work {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.work-card {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-top: 10px solid var(--blue-soft);
+  border-radius: 8px;
+  padding: 20px;
+}
+.work-card.wide {
+  grid-column: 1 / -1;
+}
+.work-card:nth-child(2) { border-top-color: var(--pink); }
+.work-card:nth-child(3) { border-top-color: var(--lavender); }
+.work-card:nth-child(4) { border-top-color: var(--yellow); }
+
+.work-card iframe {
   display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  background-color: var(--white);
+}
+
+.work-card .caption {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.graph-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background-color: var(--white);
+}
+
+.graph-gallery figure {
+  margin: 0;
+}
+
+.graph-gallery figcaption {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+
+.reflection {
+  margin-top: 32px;
+  padding: 24px;
+  background-color: var(--white);
+  border-left: 8px solid var(--yellow);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* About Me page */
+.intro {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-top: 10px solid var(--pink);
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.link-button {
+  display: inline-block;
+  margin-top: 12px;
+  background-color: var(--yellow);
+  color: var(--ink);
+  font-weight: 800;
+  padding: 12px 16px;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  main { padding: 22px 16px 48px; }
+  .site-header { padding: 16px; }
 }
